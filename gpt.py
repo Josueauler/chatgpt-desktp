@@ -52,7 +52,8 @@ def chatgpt():
                 print('\033[90mPreparando envio de arquivo...\033[0m', end='', flush=True)
                 arquivo = wait.until(EC.presence_of_element_located((By.ID, "mobile-composer-photos-input")))
                 subprocess.Popen('explorer.exe')
-                arquivo.send_keys(input("\nDigite o nome do arquivo: "))
+                arquivo.send_keys(input("\nDigite o nome do arquivo: ").strip('"'))
+
                 sleep(3)
                 bar.send_keys(Keys.ENTER)
 
